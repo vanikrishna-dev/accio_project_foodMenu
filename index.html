@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Restaurant Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header>
+  <div class="search-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="search-input" placeholder="Search Food Item" oninput="filterMenu(this.value)" />
+  </div>
+  <button class="btn btn-red">Signup</button>
+  <button class="btn btn-outline">Login</button>
+  <div class="avatar">🍽</div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <div class="brand-logo">🧑‍🍳</div>
+      <h2>Your Restaurant Menu</h2>
+      <p>Your Slogan</p>
+    </div>
+
+    <nav>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" class="active">🏠 Home</a></li>
+        <li><a href="#">📦 Your Orders</a></li>
+        <li><a href="#">👛 Wallet</a></li>
+        <li><a href="#">👤 Profile</a></li>
+        <li><a href="#">🚪 Logout</a></li>
+      </ul>
+    </nav>
+
+    <nav>
+      <h4>More About Us</h4>
+      <ul>
+        <li><a href="#">📝 Our Blog</a></li>
+        <li><a href="#">🍜 Upcoming Dishes</a></li>
+        <li><a href="#">📖 Our Story</a></li>
+        <li><a href="#">🔗 Social Media Links</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="hero-text">
+        <div class="tag">🏷 LOGO HERE &nbsp; WEEKEND SPECIAL</div>
+        <h1>Delicious<span>Food Menu</span></h1>
+        <button class="cta" onclick="startOrderFlow()">ORDER NOW &nbsp;▶</button>
+      </div>
+      <div class="hero-badge">
+        <div class="pct">UP TO<br>50%</div>
+        <div class="lbl">SAVE OFF</div>
+      </div>
+      <div class="hero-info">323-517-4946<br>WWW.YOURWEBSITE.COM<br><strong>24/7 Home Delivery</strong></div>
+    </div>
+
+    <div class="section-header">
+      <h3>Menu</h3>
+    </div>
+    <div id="menu-grid">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+
+    <div class="order-section">
+      <h3>Order Flow Console</h3>
+      <div class="order-flow">
+        <button class="flow-btn primary" id="btn-order" onclick="startOrderFlow()">🛎 Take Order</button>
+        <button class="flow-btn secondary" id="btn-clear" onclick="clearLog()">🗑 Clear Log</button>
+      </div>
+      <div id="order-log">
+        <div class="log-line info"><span class="time">[ready]</span><span>Awaiting order... Click "Take Order" or "ORDER NOW" above.</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="thankyou-modal">
+  <div class="modal">
+    <div class="emoji">🙏</div>
+    <h2>Thank You!</h2>
+    <p>Thank you for eating with us today!<br>We hope to see you again soon.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
